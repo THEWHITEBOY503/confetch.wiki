@@ -36,7 +36,7 @@ else
     USER=$USERGRAB
 fi
 ```
-Usergrab defines how the username will be displayed. There are three options, `0`, `1`, or a string. The binary options grab your username from UNIX and pop them into the script. If you pass a 0, it will be copied directly from UNIX, however if you pass a 1, it will capitalize the first letter (useful for people who use their name as their username). Alternatively, if you set the variable to a string, whatever you set $USERGRAB to will be what shows up on the script. So, if I passed `USERGRAB="HamBurger"`, I would get this:
+Usergrab defines how the username will be displayed. There are three options, `1`, `2`, or a string. The binary options grab your username from UNIX and pop them into the script. If you pass a 2, it will be copied directly from UNIX, however if you pass a 1, it will capitalize the first letter (useful for people who use their name as their username). Alternatively, if you set the variable to a string, whatever you set $USERGRAB to will be what shows up on the script. So, if I passed `USERGRAB="HamBurger"`, I would get this:
 ```
 (baaaaar) HamBurger's $DEVICE
 (baaaar) $DISTRO
