@@ -2,6 +2,9 @@
 I want this script to be your own, so here's some documentation to help you understand how everything under the hood works.
 I have tried my best to make this script as modular and easy to setup as possible, so hopefully you can come up with some creative ways to customize it! Located at the top of the file are a number of variables to configure what happens on screen. If these variables aren't enough for your range of customization, you can add or remove features. Given that this is a bash script, it should be easy to look at the code and understand what's happening.
 
+While it's not recommended, if what you're looking for is not here, you can edit `/usr/bin/confetch_bin/start.sh`. Keep in mind that this script will be overwritten with the next update. If that bothers you because you want to add a feature you think should be in it, please open an issue, and I'll do my best to add it! 
+
+## Format
 If you were to strip away all the fancy ASCII art, the output would look something like this:
 ```bash
 $USER's $DEVICE
@@ -28,13 +31,6 @@ $TIMENOW
 ## Select 2 to keep the username as it is. Output: conner
 ## Add quotation marks to manually specify a name. Output: HamBurger
 USERGRAB=1
-if [ $USERGRAB = 1 ]; then
-    USER="$(tr '[:lower:]' '[:upper:]' <<< ${USER:0:1})${USER:1}"
-elif [ $USERGRAB = 2 ]; then
-    user=$USER
-else
-    USER=$USERGRAB
-fi
 ```
 Usergrab defines how the username will be displayed. There are three options, `1`, `2`, or a string. The binary options grab your username from UNIX and pop them into the script. If you pass a 2, it will be copied directly from UNIX, however if you pass a 1, it will capitalize the first letter (useful for people who use their name as their username). Alternatively, if you set the variable to a string, whatever you set $USERGRAB to will be what shows up on the script. So, if I passed `USERGRAB="HamBurger"`, I would get this:
 ```
@@ -70,6 +66,7 @@ MODEL="Nintendo Switch OLED"
 MODEL="MacBook Pro 13\" (M1)"
 MODEL="Custom PC"
 MODEL="Raspberry Pi 5"
+MODEl=true # Grabs your model info via `cat /sys/devices/virtual/dmi/id/product_name`
 
 ...and so on
 ```
@@ -93,6 +90,7 @@ MOONOPTIONS="F"
 Same as above, but for the moon. I only use F, but you can use any operands that are applicable to the moon page.
 
 ### skip_curl_check
+**This only applies to the bash script version. Packaged versions will install curl with the package.**
 ```bash
 skip_curl_check=false
 ```
@@ -105,19 +103,20 @@ WTRSIDE=true
 When true, this displays the weather report and moon phase side-by-side via the `paste` command. If you'd like to show the moon phase under the weather report instead, set this variable to false.
 
 ### RAM
-```bash
-# Automatically grab the amount of megabytes of RAM. If you'd like to lie-- I mean manually specify the amount of RAM, comment this line and uncomment the one below it.
+Automatically grab the amount of megabytes of RAM. If you'd like to lie-- I mean manually specify the amount of RAM, change true to your value.
+```
 RAM=$(($(getconf _PHYS_PAGES) * $(getconf PAGE_SIZE) / (1024 * 1024)))"M"
-#RAM="32036M"
+RAM="32036M"
 ```
 By default, $RAM gets its value by using `getconf` to get the number of pages, then multiplies that by the size of a page in bytes. Then it divides that number by 1024 to the power of 2 to convert it from bytes to megabytes. 
 Alternatively, if you want to input a nice clean number, the getconf command returns an incorrect value, or you just want to lie about your RAM (I get it ;)), you can comment out that line and uncomment the `RAM=32036M` line, and replace the value with whatever you want.
 
 ### CITY
+**This only applies to the bash script version. The packaged version handles this during the first time consent screen.**
 ```bash
 CITY="Dallas"
 ```
-Sets your city for wttr.in. I don't know how to automatically get your location in a command line (And frankly, most users probably wouldn't like the privacy implications of that), so you can just enter it manually.
+Sets your city for wttr.in.
 
 ### ANIMATE
 ```bash
@@ -132,6 +131,8 @@ SLEEP=0.05
 Sleeps for x amount of seconds before moving to the next frame if $ANIMATE is turned on. I like using 0.05 seconds (50 ms) as it looks nice. 
 
 ### wtr_path & moon_path
+**This only applies to the bash script version. Packaged versions store it in your ~/.config/confetch directory.**
+
 ```bash
 # Path to where you want to keep the wtr and moon files
 wtr_path="/home/conner/.scripts/wtr"
@@ -143,11 +144,19 @@ As the bash comment above might suggest, this is where the file that stores the 
 ```bash
 TODAY=$(date +"Today's date is %A, %B %d %Y.")
 TIMENOW=$(date +"The local time is %r")
-echo $TODAY
-echo $TIMENOW
 ```
 These variables grab todays date and time using the `date` command. To change what displays, [change the date variables.](https://phoenixnap.com/kb/linux-date-command#ftoc-heading-3)
 
+
+### hidecity
+If `hidecity=false`, this is the output you get:
+
+`Here's the weather in Plano (As of 7 hours ago):`
+
+If `hidecity=true`, this is the output you get:
+
+`Here's the weather (As of 7 hours ago):`
+
 ## Running other commands
 
-Running other commands is easy! Simply scroll to the bottom of the file and add your command. I added fastfetch and neofetch as examples.
+Running other commands is easy! Simply edit `~/.config/confetch/commands.txt` and pop in any commands you want to run. 
