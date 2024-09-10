@@ -159,4 +159,4 @@ If `hidecity=true`, this is the output you get:
 
 ## Running other commands
 
-Running other commands is easy! Simply edit `~/.config/confetch/commands.txt` and pop in any commands you want to run. 
+Running other commands is easy! Simply edit `~/.config/confetch/commands.txt` and pop in any commands you want to run after the weather info. 
